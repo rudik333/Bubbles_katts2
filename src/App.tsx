@@ -189,7 +189,7 @@ export default function App() {
             {pictures.map(([pic, alt], i) => (
               <img
                 key={pic}
-                src={`/${pic}.jpg`}
+                src={`${import.meta.env.DEV ? "/" : "./public/"}${pic}.jpg`}
                 alt={alt}
                 aria-hidden={slide !== i}
                 className={slide === i ? "active" : ""}
@@ -266,7 +266,7 @@ export default function App() {
                 key={pic}
               >
                 <div className="picture">
-                  <img loading="lazy" src={"/" + pic + ".jpg"} alt={name} />
+                  <img loading="lazy" src={`${import.meta.env.DEV ? "/" : "./public/"}${pic}.jpg`} alt={name} />
                 </div>
                 <h3>{name}</h3>
                 <div className="grow">
