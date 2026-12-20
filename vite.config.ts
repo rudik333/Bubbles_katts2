@@ -11,6 +11,9 @@ const __dirname = path.dirname(__filename);
 // https://vite.dev/config/
 export default defineConfig({
   plugins: [react(), tailwindcss(), viteSingleFile()],
+  build: {
+    rollupOptions: { input: path.resolve(__dirname, "template.html") },
+  },
   resolve: {
     alias: {
       "@": path.resolve(__dirname, "src"),
